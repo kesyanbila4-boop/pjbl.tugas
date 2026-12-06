@@ -1,23 +1,29 @@
-name: Build EXE Pesan Makanan
+name: Build Program Tiket Bus
 
 on:
   push:
-    branches: [main]
+    branches: [ "main" ]
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Mengambil Repository
         uses: actions/checkout@v4
 
-      - name: Compile C++
-        run: g++ -static -static-libgcc -static-libstdc++ pesan_makanan.cpp -o pesan_makanan.exe
+      - name: Install Compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++
 
-      - name: Upload EXE
+      - name: Compile Program C++
+        run: |
+          g++ -std=c++17 main.cpp -o tiket_bus
+
+      - name: Upload Hasil Build
         uses: actions/upload-artifact@v4
         with:
-          name: pesan-makanan-exe
-          path: pesan_makanan.exe
+          name: tiket-bus
+          path: tiket_bus
